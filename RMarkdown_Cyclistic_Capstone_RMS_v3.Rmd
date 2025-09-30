@@ -1,0 +1,379 @@
+---
+title: "Coursera Capstone - Marketing Strategy to Increase Cyclistic Membership:"
+subtitle: "How do Annual Members and Casual Riders differ?"
+author: "R. Monte Smith"
+date: "2025-09-29"
+output: 
+  html_document:
+    toc: true
+    toccolor: 'blue'
+    theme: lumen
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Cyclistic Project Details
+
+### Company background and strategy
+
+In 2016, Cyclistic launched a successful bike-share offering. Since then, the program has grown to a fleet of 5,824 bicycles that are geo-tracked and locked into a network of over 692 stations across Chicago. The bikes can be unlocked from one station and returned to any other station in the system anytime.
+
+Cyclistic sets itself apart by also offering reclining bikes, hand tricycles, and cargo bikes, making bike-share more inclusive to people with disabilities and riders who can’t use a standard two-wheeled bike. The majority of riders opt for traditional bikes; about 8% of riders use the assistive options. Cyclistic users are more likely to ride for leisure, but about 30% use the bikes to commute to work each day.
+
+Until now, Cyclistic’s marketing strategy relied on building general awareness and appealing to broad consumer segments. One approach that helped make these things possible was the flexibility of its pricing plans: single-ride passes, full-day passes, and annual memberships. 
+
+Customers who purchase single-ride or full-day passes are referred to as casual riders.
+Customers who purchase annual memberships are Cyclistic members or annual members.
+
+### Stakeholders
+
++ **Lily Moreno**: The director of marketing and my manager. Moreno is responsible for
+the development of campaigns and initiatives to promote the bike-share program.
+These may include email, social media, and other channels.
++ **Cyclistic marketing analytics team**: A team of data analysts who are responsible for
+collecting, analyzing, and reporting data that helps guide Cyclistic marketing strategy.
+I joined this team six months ago and have been busy learning about Cyclistic’s
+mission and business goals — as well as how I, as a junior data analyst, can help
+Cyclistic achieve them.
++ **Cyclistic executive team**: The notoriously detail-oriented executive team will decide
+whether to approve the recommended marketing program.
+
+
+### Goals for the Marketing Team
+
+The director of marketing, Lily Moreno, believes the company’s future success
+depends on maximizing the number of annual memberships, and she has set a clear goal: *Design marketing strategies aimed at converting casual riders into annual members.* 
+
+In order to do that, however, our team needs to better understand how
+annual members and casual riders differ, why casual riders would buy a membership, and how
+digital media could affect our marketing tactics. 
+
+Ms. Moreno and our team are interested in analyzing the Cyclistic historical bike trip data to identify trends. Our group will be analyzing 12-months of Cyclistic user data starting in February 2023 and going through January 2024.
+
+### Focus on 3 Driving Questions
+
+Three questions will guide the future marketing program:
+
+  1.) How do annual members and casual riders use Cyclistic bikes differently?
+ 
+  2.) Why would casual riders buy Cyclistic annual memberships?
+ 
+  3.) How can Cyclistic use digital media to influence casual riders to become members?
+
+
+### My Business Task 
+
+My task is use the data provided to answer the first question: **How do annual members and casual riders use Cyclistic bikes differently?**
+
+For the analysis, I will first group the riders into one of two categories: Cyclistic members (also annual members) and casual riders. Following the breakdown of users into subgroups, I will start my comparative analysis of each group. 
+
+I will examine the percentage of rides taken by each group, the number of rides per day, average duration of rides, and the most popular months for members and casual riders. Lastly, I will show the most popular starting points for members and casual riders.
+
+## Preliminary breakdown: How many rides are we examining, and what is the current breakdown of each Cyclistic user type?
+
+I examined the 12-month time frame from February 2023 through January 2024 for this project. In the process, I deleted 1,377,169 rows that had missing data or contained observations with NA during my data cleaning. This left me with data for 4,297,280 observations, or total rides. I then separated the observations into two distinct user types: annual members (also Cyclistic members) and casual riders. 
+
+With that in mind, let's first take a look at what percentage of rides were taken by members and casual users.
+
+
+
+
+```{r, echo=FALSE}
+slices <- c(.3547, .6463)
+lbls <- c("Casual", "Member")
+pct <- round(slices/sum(slices)*100)
+lbls <- paste(lbls, pct)
+lbls <- paste(lbls, "%", sep=" ")
+pie(slices, labels = lbls, col=c("purple", "orange"), 
+    main = "A Breakdown of ~4.3M Cyclistic Rides by Category")
+```
+
+
+Of the 4,297,280 total rides, Members rode 2,777,351 times, or 64.63% of the total rides. Casual riders made up the remaining 1,519,929 trips, or 35.47%. A key point here is that the 1.5 million uses by casual riders represent opportunities to increase annual membership.
+
+With two distinct user groups established, my next step is to compare and contrast specific tendencies of each type of rider. 
+
+Again, my primary task is to determine how annual members and casual riders use Cyclistic differently.  My comparative analysis will focus on each group's riding tendencies, which will contribute to a better understanding of each group's riding preferences. This information may provide actionable information for the digital marketing campaign to convert casual riders to annual members. 
+
+
+## Comparative Analysis: How do annual members and casual riders use Cyclistic bikes differently?
+
+Annual members and casual riders have different tendencies. We can get a clearer picture of how the two groups use Cyclistic bikes differently by examining the number of rides per day, average ride duration per day, and the most active months.  
+
+Also, I want to show the most frequent starting stations for annual members and casual riders, along with the proximity to downtown Public Transportation and Chicago attractions, respectively. The locations of these starting stations may help with a digital marketing campaign to convert casual riders to annual members.
+
+### 1. Do riders prefer certain days of the week?
+
+```{r echo=FALSE, out.width = '100%'}
+knitr::include_graphics("Rplot_rnum_rides_per_day_v2.png")
+
+```
+The visual above looks at the number of rides per day by Cyclistic members and casual riders.  
+
+The graph shows that annual members have a higher usage rate Monday through Friday. Members rode most on Wednesdays and Thursdays, totaling 454,143 and 452,795 rides for the year on those respective days. As a group, annual members ride the most during the week. However, members also totaled more rides than casual users each day of the week. 
+
+On the other hand, casual riders tend to use Cyclistic bikes more on the weekends with Saturday being the most active day for them. Casual riders rode the most on Saturdays and Sundays, totaling 308,292 and 251,675 rides for the year on those respective days. Casual riders prefer the weekends. In fact, use on Saturday and Sunday accounted for 37.8% of all casual uses.
+
+Since casual riders' usage is higher on weekends, this may be a beneficial theme and time to target marketing campaigns. 
+
+
+### 2. How does daily average ride duraton vary between each group of users?
+
+```{r echo=FALSE, out.width = '100%'}
+knitr::include_graphics("Rplot_ride_duration_v3.png")
+ 
+```
+
+Another difference I examined for each group was the average ride duration. Annual members rode for a shorter average duration than casual riders. For example, members averaged 12.2 minutes per ride versus 23 minutes for casual users. Casual users' average ride duration is almost twice as long as the members' average.
+
+To break it down further, let's compare the average ride duration for weekdays, Monday through Friday, versus the weekend days, Saturday and Sunday. For weekdays, members averaged a ride duration of 11.76 minutes, while their average ride duration on the weekends extended to 13.65 minutes, an increase of 16%.
+
+Comparatively, casual riders tended to have longer rides. Casual users' average ride duration was 21.08 minutes for rides taken Monday through Friday. On the weekends, their average increased by 24.7% to 26.30 minutes.
+
+Again, the average ride duration for annual members was shorter than casual riders. Additionally, each group averaged a longer ride duration on the weekends.
+
+Potential digital marketing campaigns to convert casual riders to members may considr a focus on the weekends to take advantage of the increased time spent on Cyclistic bikes. 
+
+
+### 3. Do riders prefer a specific time of year?  
+
+```{r echo=FALSE, out.width = '100%'}
+knitr::include_graphics("Rplot_rides_per_month_v2.png")
+
+```
+
+In order to see if riders preferred a specific time of year, we examined the activity for each month. We can see from the graph above that members eclipsed over 200,000 rides per month starting in April of 2023. This trend continued through November of 2023. In addition, members logged over 300,000 rides in several different months. The peak month for members was August 2023 with over 350,000 rides.
+
+Comparatively, casual users surpassed 100,000 rides in April and maintained a level of at least 100,000 rides per month through October. Casual ridership was over 200,000 during the months of June 2023 through August 2023. The peak month for casual riders was July 2023 with over 245,000 rides.
+
+The months with highest numbers of rides also happen to be the warmest months in Chicago. Referring to the graph below, we can see that April through October 2023 were the warmer months. The colder months saw a decrease in rider activity for both groups.
+
+This information may influence the planning of digital marketing strategies by the marketing analytics team.
+
+
+```{r echo=FALSE, out.width = '100%'}
+knitr::include_graphics("avg_high_temps_chi_v2_Rplot.png")
+
+```
+
+
+Based on the visual above, I describe the warmer months in Chicago as April through October. These months also reflected higher Cyclistic usage for both user groups. The colder months were November through March, and show lower levels of use for both groups.  
+
+Although July 2023 had the warmest average high temperature with 84 degrees, peak ridership occurred in August for members with over 350,000 rides. The months of June 2023 through September 2023 all had over 300,000 member rides. In the period of April 2023 between October 2023, members accumulated almost 2.1 million rides. The activity in those months represents 74.81% of their total rides for the one-year period we investigated.
+
+Coincidentally, peak ridership for casual users occurred in the warmest month of July with over 245,000 rides. An interesting observation, casual riders accessed Cyclistic bikes over 200,000 times in each month of June 2023, July 2023, and August 2023.  Rides between April and October totaled 1.3 million rides, or 86.44% of their total rides in the one-year period. 
+
+Ridership activity was comparatively lower in the cooler months. The 5 colder Chicago months that we looked at included February 2023, March 2023, November 2023, December 2023, and January 2024. 
+
+Member usage during the 5 colder months only fell below 100,000 during January with 96,094 rides. The total member rides for this period was 699,675, which represents 25.19% of their total rides in the year examined. 
+
+In contrast, casual usage during the colder months failed to reach 100,000 in each month. The total casual rides for this period was 206,044, which represents 13.56% of their total rides for the time period we studied. 
+
+Using these observations, a potential marketing strategy might target casual users during the months of April through October based on their increased activity during these months. 
+
+
+### 4. Which months had the longest ride duration?
+
+```{r echo=FALSE, out.width = '100%'}
+knitr::include_graphics("Rplot_ride_duration_by_month.png")
+
+```
+
+
+This visual demonstrates the average ride duration per month by each user group, and it tells us that average ride duration was longest during the warmer months of April through October for both members and casual users.
+
+Members tended to use the bikes consistently for a relatively short period of time. For example, their longest average ride duration was in July at 13.35 minutes (801.0258 seconds) per ride, and the shortest average ride duration average for members was 10.17 minutes (610.2521 seconds) per ride in March 2023. That's only a 3 minute difference between the highest and lowest ride duration averages.
+
+The longest average ride duration for casual riders took place in July, at 25.22 minutes (1513.1548 seconds) per ride. In contrast, their shortest average ride duration occurred in January at 15.35 minutes (932.19 seconds) per ride. This represents a 10 minute difference between the highest and the lowest ride duration averages.
+
+It is interesting to note that the shortest average duration for casual riders of 15.35 minutes per ride in the coldest month of January was still longer than members' longest average ride duration of 13.35 minutes in July. In fact, the average ride duration for casual users remains higher than member users in each month.
+
+In terms for the marketing analytics team, the groups are similar in the sense that the average ride duration increased for each group in the warmer months. 
+
+
+### 5. Where are the Most Frequented Starting Stations for Members?
+
+I looked at the most frequented starting stations for members because I believe the starting locations may offer insight into differences between the the two groups of users. Cyclistic stations with high member traffic may also be important for continued or increased marketing aimed at new memberships.
+
+We are only looking at the top 6 in this presentation to maintain our focus. According to the data, the top 6 starting locations for members are represented in the table below. If management would like to learn more, we can provide additional Member starting stations with their locations and frequency of use. 
+
+
+```{r echo = FALSE, results = 'asis'}
+mfmss_6 <- data.frame(
+  Site = c("1", "2", "3", "4", "5", "6"),
+  Start_Station = c("Clinton St & Washington Blvd", "Kingsbury St & Kinzie St", 
+                    "Clark St & Elm St", "Clinton St & Madison St", 
+                    "Wells St & Concord Ln", "Wells St & Elm St"),
+  Frequency = c("24,239", "24,210", "22,823", "19,249", "19,011", 
+                "18,389"),
+  Latitude = c(41.88339, 41.88918, 41.90293, 41.88259, 41.91209, 
+               41.90318),
+  Longitude = c(-87.64124, -87.63851, -87.63138, -87.64121, -87.63472, 
+                -87.63443)
+)
+library(knitr)
+kable(mfmss_6[1:6, ], caption = "Top 6 Member Starting Stations")
+```
+
+
+The next visual plots the most commonly used starting points for members on a map of Chicago during the period we studied. Following the table above, I numbered the locations from highest frequency (number 1) to lowest frequency (number 6).
+
+
+```{r echo=FALSE, out.width = '100%'}
+knitr::include_graphics("Rplot_top_6_member_start.png")
+
+```
+
+
+Looking at the map, I noticed the River North neighborhood was somewhat in the middle of the top 6 starting stations. And since 30% of members use Cyclistic to commute, I decided to investigate nearby subway lines in the River North area. Because I have little knowledge of Chicago, I arbitrarily picked some names from the search results. 
+
+Below are results of the internet search for subway line locations.
+
+
+```{r echo = FALSE, results = 'asis'}
+sub_station_chic <- data.frame(
+  Site = c("A", "B", "C", "D", "E", "F", "G"),
+  Station = c("Ogilvie Transportation Center", "Chicago Union Station",  
+              "LaSalle Street Train Station", "Chicago Subway Station (Blue Line)", 
+              "Merchandise Mart Subway Station", "Grand Station",
+              "Clark/Division Station"),
+  Latitude = c(41.88269, 41.8786, 41.8755, 41.896075, 41.888675, 41.891665, 41.90392),
+  Longitude = c(-87.64029, -87.6403, -87.6324, -87.655214, -87.633966, -87.628021,-87.631412)
+)
+library(knitr)
+kable(sub_station_chic[1:7, ], caption = "Subway Stations in the River North Area")
+```
+
+
+And then I placed these coordinates on the same map of Chicago that I used for the starting stations.
+
+
+```{r echo=FALSE, out.width = '100%'}
+knitr::include_graphics("Chi_River_North_Sub_Stations_Rplot.png")
+
+```
+
+
+Now, we overlap.
+
+
+```{r echo=FALSE, out.width = '100%'}
+knitr::include_graphics("Rplot_combined_member_subway_v2.png")
+
+```
+
+The visual above demonstrates the proximity between River North area subway lines stops and the 6 most frequented starting stations for annual members. 
+
+Although the sample size was small and the subway stations were picked arbitrarily, there is correlation of member starting stations being close to subway lines. However, there is no subway line near the fifth most frequented Member starting station, Wells St & Concord Ln.
+
+The marketing analytics team might use this information to directly target new members near subway lines.
+
+
+### 6. Where Are the Most Frequented Starting Stations for Casual Riders? 
+
+
+I investigated the top 10 most frequently used starting stations for casual members to see if there might be a geographic area of interest to focus on for marketing purposes. After plotting the data, my guess was that the most frequented starting stations for casual riders may be close to popular Chicago attractions.
+
+
+```{r echo = FALSE, results = 'asis'}
+mfcss_6 <- data.frame(
+  Site = c("1", "2", "3", "4", "5", "6"),
+  Start_Station = c("Streeter Dr & Grand Ave", "DuSable Lake Shore Dr & Monroe St", 
+                    "Michigan Ave & Oak St", "Millenium Park", 
+                    "DuSable Lake Shore Dr & North Blvd", "Shedd Aquarium"),
+  Frequency = c("43,209", "28,599", "21,060", "18,769", "18,760", 
+                "16,774"),
+  Latitude = c(41.89228, 41.88098, 41.90097, 41.88107, 41.91173, 
+               41.86724),
+  Longitude = c(-87.61206, -87.61677, -87.62376, -87.62410, -87.62682, 
+                -87.61542)
+)
+library(knitr)
+kable(mfcss_6[1: 6, ], caption = "Most Frequented Starting Stations for Casual Riders")
+
+```
+
+
+This is how the top casual rider starting stations appear on a map of Chicago.
+
+
+```{r echo=FALSE, out.width = '100%'}
+knitr::include_graphics("Rplot_Top 6_Casual_Starting_Stations.png")
+
+```
+
+
+After seeing the most frequented starting stations for casual users, I performed searches on Google and Yelp for information on nearby waterfront attractions in Chicago. Some the places of interest that I plotted include are the Art Institute of Chicago, Cloud Gate, Grant Park, Navy Pier, and Millennium Park.
+
+The table below represents coordinates for popular attractions in Chicago.
+
+
+```{r echo = FALSE, results = 'asis'}
+pop_chi_attr_v2 <- data.frame(
+  Site = c("a", "b", "c", "d", "e", "f", "g", "h", "k"),
+  Attraction = c("Art Institute of Chicago", "Cloud Gate", "Shedd Aquarium", 
+                 "Adler Planetarium", "Millennium Park", "Theater on the Lake",
+                 "Grant Park", "Navy Pier", "Skydeck"),
+  Latitude = c(41.879547, 41.882629, 41.867029, 41.866333, 41.882702, 41.881832,
+               41.876465, 41.892654, 41.878838),
+  Longitude = c(-87.623856, -87.623474, -87.613439, -87.606783, -87.619392, -87.623177, 
+                -87.621887, -87.610168, -87.636040)
+)
+library(knitr)
+kable(pop_chi_attr_v2[1:9, ], caption = "Popular Chicago Attractions")
+
+```
+
+
+And then we can look at these locations on a map of Chicago.
+
+
+```{r echo=FALSE, out.width = '100%'}
+knitr::include_graphics("Rplot_pop_attr_waterfront.png")
+
+```
+
+Now we overlap.
+
+
+```{r echo=FALSE, out.width = '100%'}
+knitr::include_graphics("Rplot_combined_casual_attractions.png")
+
+```
+
+The visual above demonstrates the proximity between Chicago waterfront attractions and the 6 most frequented starting stations for casual. 
+
+Although the sample size was small and the attractions were picked arbitrarily, there is correlation of casual starting stations being close to some waterfront attractions. However, not all casual starting stations were near these attractions.
+
+A potential digital marketing strategy might be to partner with some of these attractions to increase awareness of Cyclistic, and potentially gain Cyclistic memberships.
+
+
+## Summary: The Differences between Cyclistic Members and Casual Riders
+
+In summary, annual members and casual riders have similar and different tendencies while using Cyclistic bicycles.
+
+The main similarity between the two groups of riders is the time of year they prefer to ride. The number of rides taken by each group increased significantly in the warmer Chicago months of April through October. 
+
+Some key differences between the user groups include the days of the week riders frequented, their average ride duration, and starting points. Annual members tend to ride more during the week, meaning Monday through Friday. Also, members had a shorter average ride duration than casual riders and tended to start their rides in the interior of the city. 
+
+Conversely, casual riders accumulated more rides on the weekends, had an average ride duration of almost double annual members, and commenced their rides closer to popular attractions. 
+
+Using the information our team was provided, we were unable to determine the reasons why casual riders preferred weekends or why they rode for longer a longer duration. However, the tendencies may be useful for future digital marketing campaigns.
+
+
+# Recommendations to Cyclistic Marketing Team
+
+Below are potential strategies for turning the 1.5 million riders into members.
+
+1.) Digital marketing campaign partnering with businesses near downtown attractions.
+  
+2.) Marketing campaign directed at most popular stations frequented by casual riders. 
+Focus on the top 20% of most frequent starting stations that casual riders use. 
+
+3.) Offer Seasonal Memberships. The months of April through October had the most activity for Cyclistic users. We could create a marketing campaign directed at seasonal users, and offer a seasonal membership at a slight discount.
+  
+4.) Ask members for referral. Annual members rode over 2.75 million times. If we're not doing so already, we should offer these members incentives for referrals.
+
+# Citations, and cleaning and coding work
